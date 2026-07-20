@@ -7,11 +7,11 @@ A numerical simulation project of the Leaky Integrate-and-Fire (LIF) neuron mode
 This project implements a basic LIF neuron using Python and the explicit Euler method.
 
 The membrane potential follows:
-
-\[
-\frac{dV}{dt}=\frac{E_l-V+RI}{\tau}
-\]
-
+$$
+\frac{dV}{dt}
+=
+\frac{E_l-V+RI}{\tau}
+$$
 When the membrane potential reaches the threshold \(V_t\), a spike is generated and the voltage resets.
 
 
@@ -69,3 +69,28 @@ Study stochastic input effects.
 ## How to run
 
 Install requirements:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run:
+
+```bash
+python code/LIFexperiment.py
+```
+
+
+## Report
+
+The full report is available:
+
+`report/LIF_project_report.pdf`
+
+
+## Future work
+
+- Add refractory period
+- Stochastic LIF model
+- Adaptive Exponential Integrate-and-Fire model
+- Spiking neural networks
