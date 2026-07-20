@@ -6,13 +6,13 @@ A numerical simulation project of the Leaky Integrate-and-Fire (LIF) neuron mode
 
 This project implements a basic LIF neuron using Python and the explicit Euler method.
 
-The membrane potential follows:
+**The membrane potential follows:
 $$
 \frac{dV}{dt}
 =
 \frac{E_l-V+RI}{\tau}
 $$
-When the membrane potential reaches the threshold \(V_t\), a spike is generated and the voltage resets.
+When the membrane potential reaches the threshold \(V_t\), a spike is generated and the voltage resets.**
 
 
 ## Model Parameters
