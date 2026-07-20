@@ -4,7 +4,9 @@ A numerical simulation project of the Leaky Integrate-and-Fire (LIF) neuron mode
 
 ## Introduction
 
-This project implements a basic LIF neuron using Python and the explicit Euler method.
+The Leaky Integrate-and-Fire (LIF) model is one of the simplest mathematical models for neuronal dynamics.
+
+This project investigates how input current, membrane time constant, firing threshold and noise influence neuronal firing behavior.
 
 ## Membrane potential dynamics
 
@@ -25,28 +27,28 @@ When the membrane potential reaches the threshold ($V_t$), a spike is generated 
 |Vr|-70 mV|
 |Vt|-50 mV|
 |tau|20 ms|
-|R|10|
+|R|10 GΩ|
 
 
 ## Experiments
 
 ### 1. F-I Curve
 
-Study the relationship between input current and firing rate.
+The F-I curve shows that firing rate increases approximately linearly after the input current exceeds the firing threshold.
 
 ![FI curve](figures/ficurve.png)
 
 
 ### 2. Effect of membrane time constant
 
-Study how tau changes neuronal response.
+Increasing the membrane time constant slows down voltage dynamics and decreases the firing rate.
 
 ![tau](figures/taus.png)
 
 
 ### 3. Voltage response
 
-Compare voltage dynamics under different tau.
+Higher threshold voltage reduces neuronal excitability and decreases firing frequency.
 
 ![Voltage](figures/V_tau.png)
 
@@ -60,7 +62,7 @@ Study how threshold voltage affects firing rate.
 
 ### 5. Noise effect
 
-Study stochastic input effects.
+Study the influence of noisy input current on firing behavior.
 
 ![Noise](figures/noise.png)
 
