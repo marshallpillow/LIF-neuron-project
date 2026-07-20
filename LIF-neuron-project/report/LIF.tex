@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{float}
+
+\geometry{a4paper,margin=2.5cm}
+
+
+\title{
+	Leaky Integrate-and-Fire Neuron Model:\\
+	Numerical Simulation and Parameter Analysis
+}
+
+\author{}
+
+\date{}
+
+
+\begin{document}
+	
+	
+	\maketitle
+	
+	
+	\section{Introduction}
+	
+	
+	The Leaky Integrate-and-Fire (LIF) neuron model is one of the simplest
+	mathematical models used in computational neuroscience.
+	
+	The model describes how a neuron integrates external current input and
+	generates action potentials when the membrane potential reaches a threshold.
+	
+	
+	The membrane potential dynamics are described by:
+	
+	
+	\[
+	\frac{dV}{dt}
+	=
+	\frac{E_l-V+RI}{\tau}
+	\]
+	
+	
+	where:
+	
+	\begin{itemize}
+		
+		\item $V$ is the membrane potential
+		
+		\item $E_l$ is the resting membrane potential
+		
+		\item $R$ is membrane resistance
+		
+		\item $I$ is external input current
+		
+		\item $\tau$ is the membrane time constant
+		
+	\end{itemize}
+	
+	
+	
+	When:
+	
+	\[
+	V>V_t
+	\]
+	
+	
+	a spike is generated and the membrane potential is reset to:
+	
+	\[
+	V=V_r
+	\]
+	
+	
+	This project implements the LIF model using the explicit Euler method and
+	studies the effects of input current, membrane time constant, threshold voltage,
+	and noise.
+	
+	
+	
+	\section{Numerical Method}
+	
+	
+	The differential equation is solved using the explicit Euler method:
+	
+	
+	\[
+	V_{n+1}
+	=
+	V_n
+	+
+	\Delta t
+	\frac{E_l-V_n+RI}{\tau}
+	\]
+	
+	
+	where $\Delta t$ is the simulation time step.
+	
+	
+	
+	The parameters used:
+	
+	
+	\begin{table}[H]
+		
+		\centering
+		
+		\begin{tabular}{c|c}
+			
+			Parameter & Value\\
+			
+			\hline
+			
+			$dt$ & 0.1 ms\\
+			
+			$T$ & 1000 ms\\
+			
+			$E_l$ & -70 mV\\
+			
+			$V_r$ & -70 mV\\
+			
+			$V_t$ & -50 mV\\
+			
+			$R$ & 10\\
+			
+			$\tau$ & 20 ms\\
+			
+		\end{tabular}
+		
+		\caption{Simulation parameters}
+		
+	\end{table}
+	
+	
+	
+	\section{LIF Model Implementation}
+	
+	
+	The Python model returns:
+	
+	\begin{itemize}
+		
+		\item membrane voltage $V(t)$
+		
+		\item spike times
+		
+		\item firing rate
+		
+	\end{itemize}
+	
+	
+	The firing rate is calculated as:
+	
+	
+	\[
+	f=\frac{N_{spikes}}{T}
+	\]
+	
+	
+	where $N_{spikes}$ is the number of spikes.
+	
+	
+	
+	\section{Experiment 1: F-I Curve}
+	
+	
+	The first experiment studies how input current affects firing rate.
+	
+	
+	\begin{figure}[H]
+		
+		\centering
+		
+		\includegraphics[width=0.75\linewidth]{ficurve.png}
+		
+		\caption{F-I curve of LIF neuron}
+		
+	\end{figure}
+	
+	
+	
+	The firing rate remains zero when the input current is below threshold.
+	After the neuron becomes active, increasing input current increases firing rate.
+	
+	
+	
+	\section{Experiment 2: Effect of Membrane Time Constant}
+	
+	
+	The membrane time constant $\tau$ controls how quickly the membrane potential
+	changes.
+	
+	
+	Different values of $\tau$ are tested.
+	
+	
+	\begin{figure}[H]
+		
+		\centering
+		
+		\includegraphics[width=0.75\linewidth]{taus.png}
+		
+		\caption{Effect of $\tau$ on firing rate}
+		
+	\end{figure}
+	
+	
+	
+	A larger $\tau$ produces slower membrane integration and reduces firing rate.
+	
+	
+	
+	\section{Experiment 3: Voltage Response with Different $\tau$}
+	
+	
+	The voltage trajectories for different time constants are compared.
+	
+	
+	\begin{figure}[H]
+		
+		\centering
+		
+		\includegraphics[width=0.75\linewidth]{V_tau.png}
+		
+		\caption{Voltage response for different $\tau$}
+		
+	\end{figure}
+	
+	
+	
+	Small $\tau$ produces fast voltage changes,
+	while large $\tau$ produces slower integration dynamics.
+	
+	
+	
+	\section{Experiment 4: Effect of Threshold Voltage}
+	
+	
+	The threshold voltage determines when spikes occur.
+	
+	
+	\begin{figure}[H]
+		
+		\centering
+		
+		\includegraphics[width=0.75\linewidth]{Vt.png}
+		
+		\caption{Effect of threshold voltage $V_t$}
+		
+	\end{figure}
+	
+	
+	
+	A lower threshold makes spike generation easier and increases firing rate.
+	
+	Increasing $V_t$ decreases neuronal excitability.
+	
+	
+	
+	\section{Experiment 5: Noise Current}
+	
+	
+	To study stochastic effects, random noise is added to the input current:
+	
+	
+	\[
+	I(t)=I+\sigma \xi(t)
+	\]
+	
+	
+	where:
+	
+	\begin{itemize}
+		
+		\item $\sigma$ controls noise intensity
+		
+		\item $\xi(t)$ is Gaussian random noise
+		
+	\end{itemize}
+	
+	
+	
+	\begin{figure}[H]
+		
+		\centering
+		
+		\includegraphics[width=0.75\linewidth]{noise.png}
+		
+		\caption{Effect of noise intensity on firing rate}
+		
+	\end{figure}
+	
+	
+	
+	Noise can increase firing probability because random fluctuations may push
+	the membrane potential above threshold.
+	
+	
+	
+	\section{Discussion}
+	
+	
+	The experiments demonstrate several important properties of the LIF neuron:
+	
+	
+	\begin{enumerate}
+		
+		\item Input current determines firing frequency.
+		
+		\item The membrane time constant controls neuronal response speed.
+		
+		\item Threshold voltage determines neuronal excitability.
+		
+		\item Noise introduces variability into neuronal firing.
+		
+	\end{enumerate}
+	
+	
+	
+	Although the LIF model is simple, it provides the foundation for more advanced
+	models including:
+	
+	
+	\begin{itemize}
+		
+		\item Adaptive Exponential Integrate-and-Fire model (AdEx)
+		
+		\item Hodgkin-Huxley model
+		
+		\item Spiking neural networks
+		
+	\end{itemize}
+	
+	
+	
+	\section{Conclusion}
+	
+	
+	This project successfully implements a LIF neuron model and investigates its
+	fundamental properties through numerical experiments.
+	
+	The results show how biological parameters influence neuronal firing behavior
+	and provide a foundation for further computational neuroscience research.
+	
+	
+	
+\end{document}
